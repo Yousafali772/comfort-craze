@@ -134,7 +134,7 @@ export default function Footer() {
                 className="flex items-center gap-3 text-white/80 hover:text-accent transition-colors"
               >
                 <Mail className="w-5 h-5" />
-                <span>hello@comfortcraze.pk</span>
+                <span>info@comfortcraze.online</span>
               </a>
               <div className="flex items-start gap-3 text-white/80">
                 <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
