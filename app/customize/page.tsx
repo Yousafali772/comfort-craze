@@ -28,7 +28,7 @@ const STEPS = [
   { id: 'color', title: 'Color', description: 'Pick your shade' },
   { id: 'foam', title: 'Foam', description: 'Comfort level' },
   { id: 'legs', title: 'Legs', description: 'Base style' },
-  { id: 'stitching', title: 'Stitching', description: 'Detail style' },
+  // { id: 'stitching', title: 'Stitching', description: 'Detail style' },
   { id: 'cushion', title: 'Cushion', description: 'Pillow style' },
   { id: 'features', title: 'Features', description: 'Extra options' },
   { id: 'notes', title: 'Notes', description: 'Special requests' },
@@ -91,12 +91,12 @@ const LEG_TYPES = [
   { id: 'hidden', name: 'Hidden Base', price: 15000, description: 'Floating effect, no visible legs' },
 ];
 
-const STITCHING_STYLES = [
-  { id: 'diamond', name: 'Diamond Tufting', price: 25000, description: 'Classic diamond button pattern' },
-  { id: 'classic', name: 'Classic', price: 0, description: 'Traditional straight stitching' },
-  { id: 'modern', name: 'Modern', price: 5000, description: 'Minimal, clean lines' },
-  { id: 'minimal', name: 'Minimal', price: 0, description: 'Almost invisible stitching' },
-];
+// const STITCHING_STYLES = [
+//   { id: 'diamond', name: 'Diamond Tufting', price: 25000, description: 'Classic diamond button pattern' },
+//   { id: 'classic', name: 'Classic', price: 0, description: 'Traditional straight stitching' },
+//   { id: 'modern', name: 'Modern', price: 5000, description: 'Minimal, clean lines' },
+//   { id: 'minimal', name: 'Minimal', price: 0, description: 'Almost invisible stitching' },
+// ];
 
 const CUSHION_STYLES = [
   { id: 'box', name: 'Box Edge', price: 0, description: 'Clean, structured shape' },
