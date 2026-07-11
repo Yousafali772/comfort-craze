@@ -65,9 +65,7 @@ export default function Footer() {
       setSubscribed(true);
       setEmail("");
     };
-    const MyComponent: React.FC = () => {
   
-}
   };
 
 
