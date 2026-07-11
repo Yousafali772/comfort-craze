@@ -5,18 +5,78 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
 
 const galleryImages = [
-  { id: 1, src: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'The Buckingham in a modern Lahore apartment' },
-  { id: 2, src: 'https://images.pexels.com/photos/1866145/pexels-photo-1866145.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'Chesterfield elegance in a Karachi home' },
-  { id: 3, src: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Office', caption: 'Executive suite with Metropolitan sofas' },
-  { id: 4, src: 'https://images.pexels.com/photos/2089698/pexels-photo-2089698.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'L-shape luxury in Islamabad villa' },
-  { id: 5, src: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Bedroom', caption: 'Cozy corner setup with custom loveseat' },
-  { id: 6, src: 'https://images.pexels.com/photos/1866145/pexels-photo-1866145.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'Premium leather sectional showcase' },
-  { id: 7, src: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Office', caption: 'Boardroom elegance' },
-  { id: 8, src: 'https://images.pexels.com/photos/2089698/pexels-photo-2089698.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'Contemporary design showcase' },
-  { id: 9, src: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'Modern minimalist living space' },
-  { id: 10, src: 'https://images.pexels.com/photos/1866145/pexels-photo-1866145.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Lounge', caption: 'Hotel lobby installation' },
-  { id: 11, src: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Living Room', caption: 'Classic meets contemporary' },
-  { id: 12, src: 'https://images.pexels.com/photos/2089698/pexels-photo-2089698.jpeg?auto=compress&cs=tinysrgb&w=1200', category: 'Lounge', caption: 'Premium waiting area design' },
+  {
+    id: 1,
+    src: "/assets/SOFA CATEGORY/l shape sofa/001.png",
+    category: "Living Room",
+    caption: "The Buckingham in a modern Lahore apartment",
+  },
+  {
+    id: 2,
+    src: "/assets/SOFA CATEGORY/l shape sofa/002.png",
+    category: "Living Room",
+    caption: "Chesterfield elegance in a Karachi home",
+  },
+  {
+    id: 3,
+    src: "/assets/SOFA CATEGORY/l shape sofa/003.png",
+    category: "Office",
+    caption: "Executive suite with Metropolitan sofas",
+  },
+  {
+    id: 4,
+    src: "/assets/SOFA CATEGORY/l shape sofa/004.png",
+    category: "Living Room",
+    caption: "L-shape luxury in Islamabad villa",
+  },
+  {
+    id: 5,
+    src: "/assets/SOFA CATEGORY/Accent Chair/001.png",
+    category: "Bedroom",
+    caption: "Cozy corner setup with custom loveseat",
+  },
+  {
+    id: 6,
+    src: "/assets/SOFA CATEGORY/Accent Chair/002.png",
+    category: "Living Room",
+    caption: "Premium leather sectional showcase",
+  },
+  {
+    id: 7,
+    src: "assets/SOFA CATEGORY/Luxury Sofa/001.png",
+    category: "Office",
+    caption: "Boardroom elegance",
+  },
+  {
+    id: 8,
+    src: "assets/SOFA CATEGORY/Luxury Sofa/002.png",
+    category: "Living Room",
+    caption: "Contemporary design showcase",
+  },
+  {
+    id: 9,
+    src: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    category: "Living Room",
+    caption: "Modern minimalist living space",
+  },
+  {
+    id: 10,
+    src: "https://images.pexels.com/photos/1866145/pexels-photo-1866145.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    category: "Lounge",
+    caption: "Hotel lobby installation",
+  },
+  {
+    id: 11,
+    src: "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    category: "Living Room",
+    caption: "Classic meets contemporary",
+  },
+  {
+    id: 12,
+    src: "https://images.pexels.com/photos/2089698/pexels-photo-2089698.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    category: "Lounge",
+    caption: "Premium waiting area design",
+  },
 ];
 
 const fadeInUp = {

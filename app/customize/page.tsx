@@ -28,7 +28,7 @@ const STEPS = [
   { id: 'color', title: 'Color', description: 'Pick your shade' },
   { id: 'foam', title: 'Foam', description: 'Comfort level' },
   { id: 'legs', title: 'Legs', description: 'Base style' },
-  // { id: 'stitching', title: 'Stitching', description: 'Detail style' },
+  { id: 'stitching', title: 'Stitching', description: 'Detail style' },
   { id: 'cushion', title: 'Cushion', description: 'Pillow style' },
   { id: 'features', title: 'Features', description: 'Extra options' },
   { id: 'notes', title: 'Notes', description: 'Special requests' },
@@ -155,8 +155,8 @@ export default function CustomizePage() {
     const legs = LEG_TYPES.find((l) => l.id === customization.legs);
     if (legs) price += legs.price;
 
-    const stitching = STITCHING_STYLES.find((s) => s.id === customization.stitching);
-    if (stitching) price += stitching.price;
+    // const stitching = STITCHING_STYLES.find((s) => s.id === customization.stitching);
+    // if (stitching) price += stitching.price;
 
     const cushion = CUSHION_STYLES.find((c) => c.id === customization.cushion);
     if (cushion) price += cushion.price;
@@ -367,12 +367,12 @@ export default function CustomizePage() {
                       setCustomization={setCustomization}
                     />
                   )}
-                  {currentStep === 6 && (
+                  {/* {currentStep === 6 && (
                     <StitchingStep
                       customization={customization}
                       setCustomization={setCustomization}
                     />
-                  )}
+                  )} */}
                   {currentStep === 7 && (
                     <CushionStep
                       customization={customization}
@@ -753,35 +753,35 @@ function LegsStep({ customization, setCustomization }: { customization: any; set
   );
 }
 
-function StitchingStep({ customization, setCustomization }: { customization: any; setCustomization: any }) {
-  return (
-    <div>
-      <h2 className="heading-md mb-2">Select Stitching Style</h2>
-      <p className="text-text-light mb-6">Choose the detail that defines your sofa&apos;s character</p>
-      <div className="grid md:grid-cols-2 gap-4">
-        {STITCHING_STYLES.map((stitch) => (
-          <button
-            key={stitch.id}
-            onClick={() => setCustomization((prev: any) => ({ ...prev, stitching: stitch.id }))}
-            className={`p-4 rounded-xl text-left transition-all ${
-              customization.stitching === stitch.id
-                ? 'bg-primary text-white'
-                : 'bg-background hover:bg-accent/10'
-            }`}
-          >
-            <h3 className="font-semibold">{stitch.name}</h3>
-            <p className={`text-sm ${customization.stitching === stitch.id ? 'text-white/70' : 'text-text-muted'}`}>
-              {stitch.description}
-            </p>
-            <p className={`text-sm mt-2 font-medium ${customization.stitching === stitch.id ? 'text-accent' : 'text-primary'}`}>
-              {stitch.price > 0 ? `+${formatPrice(stitch.price)}` : 'Included'}
-            </p>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+// function StitchingStep({ customization, setCustomization }: { customization: any; setCustomization: any }) {
+//   return (
+//     <div>
+//       <h2 className="heading-md mb-2">Select Stitching Style</h2>
+//       <p className="text-text-light mb-6">Choose the detail that defines your sofa&apos;s character</p>
+//       <div className="grid md:grid-cols-2 gap-4">
+//         {STITCHING_STYLES.map((stitch) => (
+//           <button
+//             key={stitch.id}
+//             onClick={() => setCustomization((prev: any) => ({ ...prev, stitching: stitch.id }))}
+//             className={`p-4 rounded-xl text-left transition-all ${
+//               customization.stitching === stitch.id
+//                 ? 'bg-primary text-white'
+//                 : 'bg-background hover:bg-accent/10'
+//             }`}
+//           >
+//             <h3 className="font-semibold">{stitch.name}</h3>
+//             <p className={`text-sm ${customization.stitching === stitch.id ? 'text-white/70' : 'text-text-muted'}`}>
+//               {stitch.description}
+//             </p>
+//             <p className={`text-sm mt-2 font-medium ${customization.stitching === stitch.id ? 'text-accent' : 'text-primary'}`}>
+//               {stitch.price > 0 ? `+${formatPrice(stitch.price)}` : 'Included'}
+//             </p>
+//           </button>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
 
 function CushionStep({ customization, setCustomization }: { customization: any; setCustomization: any }) {
   return (
