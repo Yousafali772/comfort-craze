@@ -14,6 +14,7 @@ import {
   Send,
   ArrowRight,
 } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
 const footerLinks = {
   quickLinks: [
@@ -58,14 +59,31 @@ const socialLinks = [
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail("");
-    };
-  
+    const value = email.trim().toLowerCase();
+    if (!value || subscribing) return;
+    setSubscribing(true);
+    setSubscribeError("");
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email: value });
+    setSubscribing(false);
+    if (error) {
+      // 23505 = already subscribed (unique email); treat as success.
+      if (error.code === "23505") {
+        setSubscribed(true);
+        setEmail("");
+      } else {
+        setSubscribeError("Could not subscribe right now. Please try again.");
+      }
+      return;
+    }
+    setSubscribed(true);
+    setEmail("");
   };
 
 
@@ -95,14 +113,18 @@ export default function Footer() {
                 />
                 <button
                   type="submit"
-                  className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primary-hover transition-colors flex items-center gap-2 group"
+                  disabled={subscribing}
+                  className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primary-hover transition-colors flex items-center gap-2 group disabled:opacity-60"
                 >
-                  {subscribed ? "Subscribed!" : "Subscribe"}
-                  {!subscribed && (
+                  {subscribed ? "Subscribed!" : subscribing ? "Subscribing…" : "Subscribe"}
+                  {!subscribed && !subscribing && (
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   )}
                 </button>
               </div>
+              {subscribeError && (
+                <p className="text-sm text-red-800 mt-2">{subscribeError}</p>
+              )}
             </form>
           </div>
         </div>

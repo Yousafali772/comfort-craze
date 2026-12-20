@@ -27,11 +27,12 @@ const fadeInUp = {
 export default function ShopPage() {
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get('category');
+  const queryParam = searchParams.get('q');
 
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(queryParam ?? '');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(categorySlug);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000000]);
   const [sortBy, setSortBy] = useState<string>('featured');
@@ -71,6 +72,10 @@ export default function ShopPage() {
       setSelectedCategory(categorySlug);
     }
   }, [categorySlug]);
+
+  useEffect(() => {
+    setSearchQuery(queryParam ?? '');
+  }, [queryParam]);
 
   const filteredProducts = useMemo(() => {
     let filtered = [...products];

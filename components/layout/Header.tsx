@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
@@ -43,7 +43,16 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const pathname = usePathname();
+  const router = useRouter();
+
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const term = searchTerm.trim();
+    setIsSearchOpen(false);
+    router.push(term ? `/shop?q=${encodeURIComponent(term)}` : '/shop');
+  };
   const { user, profile, signOut } = useAuth();
   const { totalItems } = useCart();
 
@@ -349,18 +358,24 @@ export default function Header() {
               className="fixed top-0 left-0 right-0 bg-white z-50 shadow-large"
             >
               <div className="container-luxury py-6">
-                <div className="flex items-center gap-4">
+                <form onSubmit={submitSearch} className="flex items-center gap-4">
                   <Search className="w-6 h-6 text-text-muted" />
                   <input
                     type="text"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search for luxury sofas..."
                     className="flex-1 text-lg border-none outline-none bg-transparent"
                     autoFocus
                   />
-                  <button onClick={() => setIsSearchOpen(false)}>
+                  <button
+                    type="button"
+                    onClick={() => setIsSearchOpen(false)}
+                    aria-label="Close search"
+                  >
                     <X className="w-6 h-6 text-text" />
                   </button>
-                </div>
+                </form>
               </div>
             </motion.div>
           </>

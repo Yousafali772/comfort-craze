@@ -166,7 +166,7 @@ export default function HomePage() {
                 <div className="w-px h-12 bg-border" />
                 <div className="text-center">
                   <p className="text-3xl font-playfair font-bold text-primary">
-                    5
+                    10
                   </p>
                   <p className="text-sm text-text-light">Year Warranty</p>
                 </div>
