@@ -12,7 +12,7 @@ import {
   Star,
   Play,
 } from "lucide-react";
-import { supabase, Product, Category, Blog } from "@/lib/supabase";
+import { supabase, Product, Category, Blog, Review } from "@/lib/supabase";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -32,12 +32,13 @@ export default function HomePage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [bestSellers, setBestSellers] = useState<Product[]>([]);
   const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const [productsRes, categoriesRes, bestSellersRes, blogsRes] =
+        const [productsRes, categoriesRes, bestSellersRes, blogsRes, reviewsRes] =
           await Promise.all([
             supabase.from("products").select("*").eq("featured", true).limit(4),
             supabase
@@ -55,12 +56,19 @@ export default function HomePage() {
               .select("*")
               .eq("is_published", true)
               .limit(3),
+            supabase
+              .from("reviews")
+              .select("*")
+              .eq("is_approved", true)
+              .order("created_at", { ascending: false })
+              .limit(3),
           ]);
 
         if (productsRes.data) setFeaturedProducts(productsRes.data);
         if (categoriesRes.data) setCategories(categoriesRes.data);
         if (bestSellersRes.data) setBestSellers(bestSellersRes.data);
         if (blogsRes.data) setBlogs(blogsRes.data);
+        if (reviewsRes.data) setReviews(reviewsRes.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {
@@ -152,23 +160,23 @@ export default function HomePage() {
               >
                 <div className="text-center">
                   <p className="text-3xl font-playfair font-bold text-primary">
-                    10K+
+                    10-Year
                   </p>
-                  <p className="text-sm text-text-light">Happy Customers</p>
+                  <p className="text-sm text-text-light">Warranty</p>
                 </div>
                 <div className="w-px h-12 bg-border" />
                 <div className="text-center">
                   <p className="text-3xl font-playfair font-bold text-primary">
-                    500+
+                    Custom
                   </p>
-                  <p className="text-sm text-text-light">Custom Sofas</p>
+                  <p className="text-sm text-text-light">Sizes &amp; Fabrics</p>
                 </div>
                 <div className="w-px h-12 bg-border" />
                 <div className="text-center">
                   <p className="text-3xl font-playfair font-bold text-primary">
-                    10
+                    Pakistan
                   </p>
-                  <p className="text-sm text-text-light">Year Warranty</p>
+                  <p className="text-sm text-text-light">Wide Delivery</p>
                 </div>
               </motion.div>
             </motion.div>
@@ -215,8 +223,8 @@ export default function HomePage() {
                       <Star className="w-6 h-6 text-accent" />
                     </div>
                     <div>
-                      <p className="font-semibold text-primary">4.9/5 Rating</p>
-                      <p className="text-sm text-text-light">2,500+ Reviews</p>
+                      <p className="font-semibold text-primary">Customer Reviews</p>
+                      <p className="text-sm text-text-light">Read real reviews</p>
                     </div>
                   </div>
                 </motion.div>
@@ -236,12 +244,12 @@ export default function HomePage() {
             {[...Array(2)].map((_, setIndex) => (
               <div key={setIndex} className="flex items-center gap-16">
                 {[
-                  "Featured in Architectural Digest",
-                  "Preferred by Interior Designers",
-                  "Export Quality Certified",
-                  "ISO 9001:2015 Certified",
-                  "Eco-Friendly Manufacturing",
-                  "Handcrafted with Love",
+                  "Handcrafted in Pakistan",
+                  "Made to Order",
+                  "10-Year Warranty",
+                  "White-Glove Delivery",
+                  "Custom Fabrics & Sizes",
+                  "Cash on Delivery Available",
                 ].map((text, idx) => (
                   <span
                     key={idx}
@@ -478,6 +486,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {reviews.length > 0 && (
       <section className="section-padding">
         <div className="container-luxury">
           <motion.div
@@ -499,34 +508,9 @@ export default function HomePage() {
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Ayesha Khan",
-                location: "Lahore",
-                rating: 5,
-                text: "The Buckingham 3-seater transformed our living room. The quality is exceptional, and the attention to detail is remarkable. Worth every rupee!",
-                image:
-                  "https://images.pexels.com/photos/3764119/pexels-photo-3764119.jpeg?auto=compress&cs=tinysrgb&w=100",
-              },
-              {
-                name: "Ahmed Malik",
-                location: "Karachi",
-                rating: 5,
-                text: "I customized my sofa through Comfort Craze, and it exceeded all expectations. The team was incredibly helpful throughout the process.",
-                image:
-                  "https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=100",
-              },
-              {
-                name: "Fatima Hassan",
-                location: "Islamabad",
-                rating: 5,
-                text: "From ordering to delivery, everything was seamless. The white-glove service was a nice touch. Our Chesterfield is absolutely stunning!",
-                image:
-                  "https://images.pexels.com/photos/3756012/pexels-photo-3756012.jpeg?auto=compress&cs=tinysrgb&w=100",
-              },
-            ].map((testimonial, index) => (
+            {reviews.map((review, index) => (
               <motion.div
-                key={testimonial.name}
+                key={review.id}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -535,36 +519,31 @@ export default function HomePage() {
                 className="card-luxury p-8"
               >
                 <div className="flex items-center gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
+                  {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className="w-5 h-5 text-accent fill-current"
+                      className={`w-5 h-5 ${i < review.rating ? "text-accent fill-current" : "text-text-muted"}`}
                     />
                   ))}
                 </div>
-                <p className="text-text-light leading-relaxed mb-6">
-                  {testimonial.text}
-                </p>
-                <div className="flex items-center gap-4">
-                  <img
-                    src={testimonial.image}
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
-                  <div>
-                    <p className="font-semibold text-primary">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-sm text-text-muted">
-                      {testimonial.location}
-                    </p>
-                  </div>
-                </div>
+                {review.title && (
+                  <p className="font-semibold text-primary mb-2">{review.title}</p>
+                )}
+                {review.content && (
+                  <p className="text-text-light leading-relaxed mb-6">
+                    {review.content}
+                  </p>
+                )}
+                {review.is_verified_purchase && (
+                  <p className="text-sm text-text-muted">Verified purchase</p>
+                )}
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      )}
 
       <section className="section-padding bg-gradient-to-b from-background to-white">
         <div className="container-luxury">

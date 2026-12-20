@@ -4,14 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube,
   Mail,
   Phone,
   MapPin,
-  Send,
   ArrowRight,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -48,13 +43,6 @@ const footerLinks = {
     { name: "Payment Methods", href: "/payment" },
   ],
 };
-
-const socialLinks = [
-  { name: "Facebook", icon: Facebook, href: "https://facebook.com" },
-  { name: "Instagram", icon: Instagram, href: "https://instagram.com" },
-  { name: "Twitter", icon: Twitter, href: "https://twitter.com" },
-  { name: "YouTube", icon: Youtube, href: "https://youtube.com" },
-];
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -154,32 +142,16 @@ export default function Footer() {
                 className="flex items-center gap-3 text-white/80 hover:text-accent transition-colors"
               >
                 <Mail className="w-5 h-5" />
-                <span>info@comfortcraze.online</span>
+                <span>hello@comfortcraze.pk</span>
               </a>
               <div className="flex items-start gap-3 text-white/80">
                 <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
                 <span>
                   Comfort Craze Showroom
                   <br />
-                  123 Design District
-                  <br />
                   DHA Phase 6, Lahore 54000
                 </span>
               </div>
-            </div>
-            <div className="flex gap-4 mt-6">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-all"
-                  aria-label={social.name}
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
             </div>
           </div>
 

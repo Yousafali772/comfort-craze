@@ -52,12 +52,12 @@ const faqs = [
   {
     category: 'payment',
     question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit/debit cards, net banking, UPI, EMI options from select banks, and Cash on Delivery (COD) for eligible orders. International cards are also accepted.',
+    answer: 'We accept credit/debit cards, JazzCash, EasyPaisa, bank transfer, and Cash on Delivery (COD) for eligible orders. The options available for your order are shown at checkout.',
   },
   {
     category: 'payment',
-    question: 'Do you offer EMI options?',
-    answer: 'Yes, we offer EMI options from major banks and NBFCs for orders above Rs 50,000. EMI tenure ranges from 3 to 24 months. Check the available options at checkout.',
+    question: 'Can I pay in instalments?',
+    answer: 'Instalment options depend on your bank or card provider. Please contact our team before ordering and we will explain what is available for your order.',
   },
   {
     category: 'custom',

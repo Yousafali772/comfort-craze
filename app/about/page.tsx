@@ -156,8 +156,8 @@ export default function AboutPage() {
               viewport={{ once: true }}
               variants={fadeInUp}
             >
-              <p className="text-5xl font-playfair font-bold text-accent">38+</p>
-              <p className="text-white/70 mt-2">Years of Excellence</p>
+              <p className="text-5xl font-playfair font-bold text-accent">10-Year</p>
+              <p className="text-white/70 mt-2">Warranty</p>
             </motion.div>
             <motion.div
               initial="hidden"
@@ -166,8 +166,8 @@ export default function AboutPage() {
               variants={fadeInUp}
               transition={{ delay: 0.1 }}
             >
-              <p className="text-5xl font-playfair font-bold text-accent">10K+</p>
-              <p className="text-white/70 mt-2">Happy Customers</p>
+              <p className="text-5xl font-playfair font-bold text-accent">Custom</p>
+              <p className="text-white/70 mt-2">Sizes &amp; Fabrics</p>
             </motion.div>
             <motion.div
               initial="hidden"
@@ -176,8 +176,8 @@ export default function AboutPage() {
               variants={fadeInUp}
               transition={{ delay: 0.2 }}
             >
-              <p className="text-5xl font-playfair font-bold text-accent">500+</p>
-              <p className="text-white/70 mt-2">Custom Creations</p>
+              <p className="text-5xl font-playfair font-bold text-accent">Made</p>
+              <p className="text-white/70 mt-2">To Order</p>
             </motion.div>
             <motion.div
               initial="hidden"
@@ -186,8 +186,8 @@ export default function AboutPage() {
               variants={fadeInUp}
               transition={{ delay: 0.3 }}
             >
-              <p className="text-5xl font-playfair font-bold text-accent">150+</p>
-              <p className="text-white/70 mt-2">Master Artisans</p>
+              <p className="text-5xl font-playfair font-bold text-accent">Pakistan</p>
+              <p className="text-white/70 mt-2">Wide Delivery</p>
             </motion.div>
           </div>
         </div>

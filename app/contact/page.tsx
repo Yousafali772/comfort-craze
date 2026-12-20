@@ -94,7 +94,6 @@ export default function ContactPage() {
                     <h3 className="font-semibold text-primary">Address</h3>
                     <p className="text-text-light">
                       Comfort Craze Showroom<br />
-                      123 Design District<br />
                       DHA Phase 6, Lahore 54000<br />
                       Punjab, Pakistan
                     </p>
@@ -108,8 +107,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold text-primary">Phone</h3>
                     <p className="text-text-light">
-                      Sales: +92 300 123 4567<br />
-                      Support: +92 300 123 4568
+                      +92 336 901 1164
                     </p>
                   </div>
                 </div>
