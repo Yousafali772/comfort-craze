@@ -46,7 +46,7 @@ export async function generateMetadata({
   if (!product) {
     return { title: 'Product', alternates: { canonical: `/product/${params.slug}` } };
   }
-  const title = product.seo_title || product.name;
+  const title = (product.seo_title || product.name).replace(/\s*\|\s*Comfort Craze\s*$/i, '');
   const description =
     product.seo_description ||
     product.short_description ||
