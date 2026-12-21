@@ -22,7 +22,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://comfortcraze.pk'),
+  metadataBase: new URL('https://comfortcraze.online'),
   title: {
     default: 'Comfort Craze | Luxury Sofas Crafted for Modern Living',
     template: '%s | Comfort Craze',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url: 'https://comfortcraze.pk',
+    url: 'https://comfortcraze.online',
     siteName: 'Comfort Craze',
     title: 'Comfort Craze | Luxury Sofas Crafted for Modern Living',
     description: 'Experience timeless comfort with handcrafted luxury sofas designed exclusively for elegant living spaces in Pakistan.',
@@ -63,6 +63,27 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: {
+    canonical: '/',
+  },
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FurnitureStore',
+  name: 'Comfort Craze',
+  url: 'https://comfortcraze.online',
+  logo: 'https://comfortcraze.online/og-image.jpg',
+  telephone: '+92 336 901 1164',
+  email: 'hello@comfortcraze.pk',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lahore',
+    addressRegion: 'Punjab',
+    postalCode: '54000',
+    addressCountry: 'PK',
+  },
+  areaServed: 'PK',
 };
 
 export default function RootLayout({
@@ -73,6 +94,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${poppins.variable} ${playfair.variable}`}>
       <body className="font-poppins bg-background text-text antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <AuthProvider>
           <CartProvider>
             <div className="flex flex-col min-h-screen">
