@@ -66,6 +66,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  verification: {
+    google: 'oJXN6YILgz93ZQAL91ZfgLhB_QvQUpB2gkH_sv9_fUk',
+  },
 };
 
 const organizationJsonLd = {
