@@ -10,10 +10,12 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-text font-poppins antialiased;
+    overflow-x: clip;
     font-feature-settings: "ss01", "ss02";
   }
 

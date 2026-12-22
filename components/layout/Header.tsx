@@ -122,7 +122,7 @@ export default function Header() {
             </button>
 
             <Link href="/" className="flex-shrink-0">
-              <img src="/assets/hlogob.png" alt="Description" width={300} />
+              <img src="/assets/hlogob.png" alt="Comfort Craze" width={300} className="w-[170px] sm:w-[240px] lg:w-[300px] h-auto" />
               {/* <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}

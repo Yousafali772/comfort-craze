@@ -156,24 +156,24 @@ export default function HomePage() {
               </motion.div>
               <motion.div
                 variants={fadeInUp}
-                className="flex items-center justify-center lg:justify-start gap-8 mt-10"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-8 mt-10"
               >
                 <div className="text-center">
-                  <p className="text-3xl font-playfair font-bold text-primary">
+                  <p className="text-2xl sm:text-3xl font-playfair font-bold text-primary">
                     10-Year
                   </p>
                   <p className="text-sm text-text-light">Warranty</p>
                 </div>
                 <div className="w-px h-12 bg-border" />
                 <div className="text-center">
-                  <p className="text-3xl font-playfair font-bold text-primary">
+                  <p className="text-2xl sm:text-3xl font-playfair font-bold text-primary">
                     Custom
                   </p>
                   <p className="text-sm text-text-light">Sizes &amp; Fabrics</p>
                 </div>
                 <div className="w-px h-12 bg-border" />
                 <div className="text-center">
-                  <p className="text-3xl font-playfair font-bold text-primary">
+                  <p className="text-2xl sm:text-3xl font-playfair font-bold text-primary">
                     Pakistan
                   </p>
                   <p className="text-sm text-text-light">Wide Delivery</p>
