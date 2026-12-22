@@ -12,7 +12,7 @@ export default function ShippingPage() {
         {
           heading: 'Delivery areas',
           body: [
-            'We currently deliver across Pakistan. International shipping may be available for bulk orders; please contact our sales team before ordering.',
+            'We currently deliver in Rawalpindi and Islamabad only. We do not deliver out of city.',
           ],
         },
         {

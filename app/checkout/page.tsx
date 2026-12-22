@@ -638,7 +638,7 @@ function ShippingStep({
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
               className={`input-luxury ${errors.city ? 'border-red-500' : ''}`}
-              placeholder="Lahore"
+              placeholder="Rawalpindi"
             />
             {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
           </div>

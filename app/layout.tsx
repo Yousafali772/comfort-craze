@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | Comfort Craze',
   },
   description: 'Experience timeless comfort with handcrafted luxury sofas designed exclusively for elegant living spaces in Pakistan. Premium materials, 10-year warranty, and customizable options.',
-  keywords: ['luxury sofas Pakistan', 'handcrafted furniture Pakistan', 'custom sofas Pakistan', 'L shape sofas', 'chesterfield', 'sectional sofas', 'premium furniture Pakistan', 'Comfort Craze Pakistan', 'Modern Sofas Lahore', 'Modern Sofas Karachi', 'Furniture Islamabad', 'Furniture Pakistan'],
+  keywords: ['luxury sofas Pakistan', 'handcrafted furniture Pakistan', 'custom sofas Pakistan', 'L shape sofas', 'chesterfield', 'sectional sofas', 'premium furniture Pakistan', 'Comfort Craze Pakistan', 'Modern Sofas Rawalpindi', 'Modern Sofas Islamabad', 'Furniture Rawalpindi', 'Furniture Islamabad', 'Furniture Pakistan'],
   authors: [{ name: 'Comfort Craze' }],
   creator: 'Comfort Craze',
   publisher: 'Comfort Craze',

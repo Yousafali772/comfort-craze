@@ -32,7 +32,7 @@ const faqs = [
   {
     category: 'delivery',
     question: 'Do you deliver outside Pakistan?',
-    answer: 'Currently, we deliver across Pakistan only. International shipping may be available for bulk orders - please contact our sales team for more information.',
+    answer: 'Currently, we deliver in Rawalpindi and Islamabad only. We do not deliver out of city.',
   },
   {
     category: 'delivery',

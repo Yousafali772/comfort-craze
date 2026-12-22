@@ -174,9 +174,9 @@ export default function HomePage() {
                 <div className="w-px h-12 bg-border" />
                 <div className="text-center">
                   <p className="text-2xl sm:text-3xl font-playfair font-bold text-primary">
-                    Pakistan
+                    Twin Cities
                   </p>
-                  <p className="text-sm text-text-light">Wide Delivery</p>
+                  <p className="text-sm text-text-light">Delivery Only</p>
                 </div>
               </motion.div>
             </motion.div>
