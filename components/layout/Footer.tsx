@@ -90,19 +90,19 @@ export default function Footer() {
               </p>
             </div>
             <form onSubmit={handleSubscribe} className="w-full lg:w-auto">
-              <div className="flex gap-3 max-w-md mx-auto lg:mx-0">
+              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto lg:mx-0">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="flex-1 px-6 py-4 rounded-xl bg-white text-text outline-none border-2 border-transparent focus:border-primary"
+                  className="flex-1 min-w-0 w-full px-6 py-4 rounded-xl bg-white text-text outline-none border-2 border-transparent focus:border-primary"
                   required
                 />
                 <button
                   type="submit"
                   disabled={subscribing}
-                  className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primary-hover transition-colors flex items-center gap-2 group disabled:opacity-60"
+                  className="px-8 py-4 bg-primary text-white rounded-xl font-medium hover:bg-primary-hover transition-colors flex items-center justify-center gap-2 group disabled:opacity-60"
                 >
                   {subscribed ? "Subscribed!" : subscribing ? "Subscribing…" : "Subscribe"}
                   {!subscribed && !subscribing && (
