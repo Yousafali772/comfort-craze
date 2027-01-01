@@ -19,6 +19,16 @@
     font-feature-settings: "ss01", "ss02";
   }
 
+  /* Grid items must be allowed to shrink below content size on mobile,
+     otherwise wide content (thumbnail strips, tables) blows the page out. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  img, video {
+    max-width: 100%;
+  }
+
   h1, h2, h3, h4, h5 {
     @apply font-playfair font-semibold tracking-tight;
   }

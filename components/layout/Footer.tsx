@@ -227,16 +227,16 @@ export default function Footer() {
             <p className="text-white/50 text-sm text-center md:text-left">
               © {new Date().getFullYear()} Comfort Craze. All rights reserved.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 max-w-full">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/100px-Visa_Inc._logo.svg.png"
                 alt="Visa"
-                className="h-6 opacity-70 hover:opacity-100 transition-opacity"
+                className="h-6 w-auto shrink-0 opacity-70 hover:opacity-100 transition-opacity"
               />
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/MasterCard_Logo.svg/100px-MasterCard_Logo.svg.png"
                 alt="MasterCard"
-                className="h-6 opacity-70 hover:opacity-100 transition-opacity"
+                className="h-6 w-auto shrink-0 opacity-70 hover:opacity-100 transition-opacity"
               />
               <span className="text-white/70 text-xs font-semibold">
                 JazzCash
@@ -244,7 +244,7 @@ export default function Footer() {
               <span className="text-white/70 text-xs font-semibold">
                 EasyPaisa
               </span>
-              <span className="text-white/50 text-sm ml-4 border-l border-white/20 pl-4">
+              <span className="text-white/50 text-sm sm:ml-4 sm:border-l sm:border-white/20 sm:pl-4 whitespace-nowrap">
                 Secure Checkout
               </span>
             </div>

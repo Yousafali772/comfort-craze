@@ -141,7 +141,7 @@ export default function ProductPage() {
     return (
       <div className="container-luxury section-padding">
         <div className="animate-pulse">
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="aspect-square bg-border rounded-2xl" />
             <div className="space-y-4">
               <div className="h-8 bg-border rounded w-3/4" />
@@ -189,8 +189,8 @@ export default function ProductPage() {
       </div>
 
       <div className="container-luxury pb-16">
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="space-y-4 min-w-0">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -227,7 +227,7 @@ export default function ProductPage() {
               )}
             </motion.div>
 
-            <div className="flex gap-3 overflow-x-auto pb-2">
+            <div className="flex gap-3 overflow-x-auto pb-2 max-w-full">
               {images.map((img, idx) => (
                 <button
                   key={idx}
@@ -248,7 +248,7 @@ export default function ProductPage() {
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -419,7 +419,7 @@ export default function ProductPage() {
         </div>
 
         <div className="mt-16">
-          <div className="flex border-b border-border mb-8">
+          <div className="flex border-b border-border mb-8 overflow-x-auto">
             {[
               { id: 'description', label: 'Description' },
               { id: 'specifications', label: 'Specifications' },
@@ -428,7 +428,7 @@ export default function ProductPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`px-6 py-4 font-medium transition-colors relative ${
+                className={`px-4 sm:px-6 py-4 font-medium transition-colors relative whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'text-primary'
                     : 'text-text-muted hover:text-text-light'

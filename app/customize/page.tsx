@@ -319,9 +319,9 @@ export default function CustomizePage() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <div className="bg-white rounded-2xl shadow-soft p-6 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 min-w-0">
+            <div className="bg-white rounded-2xl shadow-soft p-4 sm:p-6 md:p-8 min-w-0">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep}
@@ -423,8 +423,8 @@ export default function CustomizePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-2xl shadow-soft p-6 sticky top-24">
+          <div className="lg:col-span-1 min-w-0">
+            <div className="bg-white rounded-2xl shadow-soft p-4 sm:p-6 sticky top-24 min-w-0">
               <h3 className="font-semibold text-primary mb-4">Your Custom Sofa</h3>
 
               <div className="aspect-square rounded-xl overflow-hidden bg-background mb-4">
