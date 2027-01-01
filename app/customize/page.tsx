@@ -394,26 +394,26 @@ export default function CustomizePage() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="flex justify-between mt-8 pt-6 border-t border-border">
+              <div className="flex flex-wrap gap-3 justify-between mt-8 pt-6 border-t border-border">
                 <button
                   onClick={handlePrev}
                   disabled={currentStep === 0}
-                  className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-secondary flex-1 sm:flex-none disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-5 h-5 mr-2" />
                   Previous
                 </button>
                 {currentStep < STEPS.length - 1 ? (
-                  <button onClick={handleNext} className="btn-primary">
+                  <button onClick={handleNext} className="btn-primary flex-1 sm:flex-none">
                     Next
                     <ChevronRight className="w-5 h-5 ml-2" />
                   </button>
                 ) : (
-                  <div className="flex gap-3">
-                    <button onClick={handleRequestQuote} className="btn-secondary">
+                  <div className="flex flex-wrap gap-3">
+                    <button onClick={handleRequestQuote} className="btn-secondary flex-1 sm:flex-none">
                       Request Quote
                     </button>
-                    <button onClick={handleAddToCart} className="btn-primary">
+                    <button onClick={handleAddToCart} className="btn-primary flex-1 sm:flex-none">
                       <ShoppingBag className="w-5 h-5 mr-2" />
                       Add to Cart
                     </button>
